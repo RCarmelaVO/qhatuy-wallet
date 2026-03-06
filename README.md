@@ -1,101 +1,124 @@
 # Qhatuy Wallet
 
-![Solana](https://img.shields.io/badge/Solana-9945FF?style=for-the-badge&logo=solana&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust)
+![Solana](https://img.shields.io/badge/Solana-9945FF?style=for-the-badge\&logo=solana\&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge\&logo=rust)
 ![Anchor](https://img.shields.io/badge/Anchor-3C3C3D?style=for-the-badge)
 
-## Sobre el proyecto
-
-**Qhatuy** significa *“vender”* en lengua **aymara**.
-
-Este proyecto nace de una experiencia personal viviendo en **Yunguyo, Puno (Perú)**, una ciudad ubicada en la frontera con Bolivia.
-
-Durante el año 2022 ocurrió un conflicto social en la región que obligó a cerrar muchas tiendas y mercados. En ese momento, vender o comprar alimentos en Yunguyo se volvió muy difícil.
-
-Para poder sostener a mi familia, tenía que salir alrededor de las **5 de la mañana** y cruzar la frontera hacia Bolivia para vender artesanías de forma ambulante. Con el dinero obtenido compraba productjos básicos como **arroz, aceite, pollo y otros alimentos** para mi familia en Yunguyo.
-
-Durante ese tiempo observé un problema constante:
-
-Cuando las personas cruzan la frontera y cambian dinero entre **soles peruanos y bolivianos**, muchas veces reciben menos dinero del que corresponde debido a comisiones informales o tipos de cambio injustos.
+A simple **Solana smart contract project** built with **Rust and Anchor** that demonstrates how to create and manage **multiple digital wallets using Program Derived Addresses (PDA)**.
 
 ---
 
-# Problema
+# 🌎 Story Behind the Project
 
-En zonas fronterizas es común que los pequeños comerciantes tengan que cambiar moneda constantemente.
+**Qhatuy** means **“to sell”** in the **Aymara language**.
 
-Sin embargo:
+This project was inspired by a personal experience while living in **Yunguyo, Puno (Peru)**, a small city located on the **border between Peru and Bolivia**.
 
-- El tipo de cambio no siempre es transparente.
-- Los intermediarios suelen quedarse con una parte del dinero.
-- Los vendedores informales tienen pocas herramientas financieras para proteger el valor de su trabajo.
+In **2022**, a social conflict in the region forced many shops and markets to close. At that time, it became very difficult to sell products or even buy food locally.
+
+To support my family, I had to wake up around **5:00 AM** and cross the border into **Bolivia** to sell **handmade crafts as a street vendor**. With the money I earned, I bought basic goods such as:
+
+* rice
+* cooking oil
+* chicken
+* other essential groceries
+
+and brought them back to **Yunguyo** so my family could eat.
+
+During this time, I noticed a recurring issue.
+
+When people cross the border and exchange money between **Peruvian soles and Bolivian bolivianos**, they often receive **less money than expected** due to informal fees or unfair exchange rates.
+
+This experience inspired the idea behind **Qhatuy Wallet**.
 
 ---
 
-# Propuesta
+# ⚠️ Problem
 
-**Qhatuy Wallet** es un backend desarrollado en **Rust** para la blockchain de Solana que permite gestionar **billeteras digitales utilizando Program Derived Addresses (PDA)**.
+In many border regions, small merchants frequently need to exchange currencies.
 
-El objetivo del proyecto es explorar cómo la tecnología blockchain puede ayudar a pequeños comerciantes a:
+However:
 
-- gestionar múltiples billeteras digitales
-- registrar balances de forma transparente
-- reducir intermediarios en operaciones económicas
-
-Aunque este proyecto es un prototipo educativo, busca demostrar cómo herramientas descentralizadas podrían apoyar a vendedores en regiones fronterizas.
+* Exchange rates are not always transparent
+* Intermediaries often take hidden commissions
+* Informal sellers have limited access to financial tools
+* Small traders cannot easily protect the value of their work
 
 ---
 
-# Funcionalidades
+# 💡 Solution Idea
 
-El programa implementa un sistema **CRUD** para billeteras.
+**Qhatuy Wallet** explores how **blockchain technology** could help small merchants manage digital balances more transparently.
 
-### Create
-Crear una nueva billetera.
+This project implements a **backend smart contract on Solana** that allows users to create and manage **multiple wallets using Program Derived Addresses (PDA)**.
 
-### Read
-Consultar la información de una billetera.
+The goal is to explore how decentralized systems could help:
 
-### Update
-Actualizar el nombre o balance de la billetera.
+* reduce intermediaries
+* create transparent records of balances
+* support financial tools for border merchants
 
-### Delete
-Eliminar una billetera y cerrar la cuenta.
+This is currently an **educational prototype**.
 
-Cada billetera se crea como una **Program Derived Address (PDA)** usando las siguientes seeds:
+---
 
+# ⚙️ Features
+
+The smart contract implements a **CRUD system** for wallets.
+
+### 🟢 Create
+
+Create a new wallet account.
+
+### 🔍 Read
+
+Retrieve wallet information.
+
+### ✏️ Update
+
+Update wallet name or balance.
+
+### ❌ Delete
+
+Delete a wallet and close the account.
+
+Each wallet is created using **Program Derived Addresses (PDA)** with the following seeds:
+
+```
 ["wallet", user, wallet_id]
+```
 
-
-Esto permite que un mismo usuario tenga **múltiples billeteras**.
-
----
-
-# Program ID (Devnet)
-
-Deployed program HxYmvprM6E848b1Zjx7GpVpLPuQHu5t7KAuRGG4Gky47
-
+This allows a single user to manage **multiple wallets** within the program.
 
 ---
 
-# Tecnologías utilizadas
+# 🧾 Program ID (Devnet)
 
-- Rust
-- Anchor Framework
-- Solana Blockchain
-
----
-
-# Open in Solana Playground
-
-Puedes abrir el entorno de desarrollo aquí:
-
-[Open Solana Playground](https://beta.solpg.io)
+```
+HxYmvprM6E848b1Zjx7GpVpLPuQHu5t7KAuRGG4Gky47
+```
 
 ---
 
-## 📂 Project Structure
+# 🛠 Technologies Used
 
+* **Rust**
+* **Solana Blockchain**
+* **Anchor Framework**
+
+---
+
+# 🚀 Open in Solana Playground
+
+You can explore Solana development here:
+
+https://beta.solpg.io
+
+---
+
+# 📂 Project Structure
+
+```
 qhatuy-wallet
 │
 ├── programs
@@ -108,15 +131,30 @@ qhatuy-wallet
 ├── Cargo.toml
 ├── Anchor.toml
 └── README.md
+```
 
 ---
 
-# Objetivo educativo
+# 🔮 Future Improvements
 
-Este proyecto fue desarrollado como parte del aprendizaje de desarrollo en **Solana usando Rust y Anchor**.
+Possible future improvements for the project:
 
-El enfoque principal es comprender:
+* add token support (SPL tokens)
+* implement secure balance transfers
+* integrate with a frontend wallet interface
+* explore cross-border payment solutions
+* add real exchange rate integrations
 
-- creación de cuentas en Solana
-- uso de Program Derived Addresses (PDA)
-- implementación de operaciones CRUD en programas on-chain
+---
+
+# 🎓 Educational Purpose
+
+This project was developed as part of learning **Solana smart contract development using Rust and Anchor**.
+
+Key learning topics include:
+
+* Solana account model
+* Program Derived Addresses (PDA)
+* On-chain program development
+* CRUD operations in smart contracts
+
